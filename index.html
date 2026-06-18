@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гостевой дом «Уютный кров»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="#" class="logo"><span class="mark">У</span>Уютный кров</a>
+        <ul class="nav-links">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#rooms">Номера</a></li>
+          <li><a href="#gallery">Галерея</a></li>
+        </ul>
+        <a href="#booking" class="btn btn-primary">Забронировать</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">★ Гостевой дом · 9,6 / 10</span>
+        <h1>Дом, в который <em>хочется вернуться</em></h1>
+        <p>Восемь уютных номеров, домашняя кухня и тишина у самого леса. Забронируйте отдых за пару минут.</p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn btn-primary">Забронировать номер</a>
+          <a href="#rooms" class="btn btn-outline">Смотреть номера →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О нас -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <img src="images/about.png" alt="Гостевой дом">
+        <div>
+          <div class="section-label">О нас</div>
+          <h2 class="section-title">Семейный дом с домашней атмосферой</h2>
+          <p class="section-sub">«Уютный кров» — небольшой гостевой дом в тихом месте у леса. Мы заботимся о каждом госте лично.</p>
+          <ul class="feature-list">
+            <li><span class="ic">🔥</span><div><b>Камин и тёплые вечера</b><p>Общая гостиная с камином и настольными играми.</p></div></li>
+            <li><span class="ic">🍳</span><div><b>Домашние завтраки</b><p>Каждое утро — свежая выпечка из местных продуктов.</p></div></li>
+            <li><span class="ic">🌲</span><div><b>Тишина у леса</b><p>Чистый воздух, прогулочные тропы и парковка.</p></div></li>
+            <li><span class="ic">📶</span><div><b>Всё для комфорта</b><p>Wi-Fi и своя ванная в каждом номере.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Номера -->
+  <section class="block" id="rooms" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="center">
+        <div class="section-label">Наши номера</div>
+        <h2 class="section-title">Выберите подходящий номер</h2>
+        <p class="section-sub">Восемь номеров трёх категорий — от бюджетных до просторного люкса.</p>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterRooms('all', this)">Все</button>
+        <button class="filter-btn" onclick="filterRooms('Эконом', this)">Эконом</button>
+        <button class="filter-btn" onclick="filterRooms('Стандарт', this)">Стандарт</button>
+        <button class="filter-btn" onclick="filterRooms('Люкс', this)">Люкс</button>
+      </div>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Галерея -->
+  <section class="block" id="gallery">
+    <div class="wrap">
+      <div class="center">
+        <div class="section-label">Галерея</div>
+        <h2 class="section-title">Загляните внутрь</h2>
+        <p class="section-sub">Атмосфера дома, номеров и окрестностей.</p>
+      </div>
+      <div class="gallery-grid">
+        <img src="images/gallery-1.png" alt="Фасад дома">
+        <img src="images/gallery-2.png" alt="Гостиная">
+        <img src="images/gallery-3.png" alt="Завтрак">
+        <img src="images/gallery-4.png" alt="Терраса">
+        <img src="images/gallery-5.png" alt="Сад">
+        <img src="images/gallery-6.png" alt="Спальня">
+      </div>
+    </div>
+  </section>
+
+  <!-- Бронирование -->
+  <section class="block booking" id="booking">
+    <div class="wrap">
+      <div class="center">
+        <div class="section-label">Бронирование</div>
+        <h2 class="section-title">Забронируйте свой отдых</h2>
+        <p class="section-sub">Заполните форму.</p>
+      </div>
+      <div class="booking-grid">
+        <div class="booking-info">
+          <h3>Почему напрямую выгоднее</h3>
+          <p>Без комиссии агрегаторов и переплат. Стоимость считается автоматически по числу ночей.</p>
+          <div class="my-bookings">
+            <h4>Ваши заявки</h4>
+            <div id="myBookings"></div>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="guestName">Имя</label>
+              <input type="text" id="guestName" placeholder="Иван">
+              <div class="err" id="err-guestName">Введите имя</div>
+            </div>
+            <div class="field">
+              <label for="guestPhone">Телефон</label>
+              <input type="text" id="guestPhone" placeholder="+7 900 000-00-00">
+              <div class="err" id="err-guestPhone">Введите телефон</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="roomType">Номер</label>
+            <select id="roomType">
+              <option value="">— выберите номер —</option>
+            </select>
+            <div class="err" id="err-roomType">Выберите номер</div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="checkIn">Дата заезда</label>
+              <input type="date" id="checkIn">
+              <div class="err" id="err-checkIn">Укажите дату заезда</div>
+            </div>
+            <div class="field">
+              <label for="checkOut">Дата выезда</label>
+              <input type="date" id="checkOut">
+              <div class="err" id="err-checkOut">Выезд должен быть позже заезда</div>
+            </div>
+          </div>
+          <div class="price-box">
+            <span id="priceLabel">Выберите номер и даты</span>
+            <span class="total" id="priceTotal">—</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="logo"><span class="mark">У</span>Уютный кров</div>
+          <p>Семейный гостевой дом у леса. Приезжайте — и вы непременно вернётесь снова.</p>
+        </div>
+        <div>
+          <h5>Разделы</h5>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#rooms">Номера</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#booking">Бронирование</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Контакты</h5>
+          <ul>
+            <li><a href="tel:+79000000000">+7 900 000-00-00</a></li>
+            <li><a href="mailto:torievsali@gmail.com">torievsali@gmail.com</a></li>
+            <li><a href="#">Город N</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Гостевой дом «Уютный кров»</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
